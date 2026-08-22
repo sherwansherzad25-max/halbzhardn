@@ -479,7 +479,9 @@ function exportDashboardExcel(){
   html+=`<tr><th colspan="${totalCols}" class="hd1 fz">📊 ڕاپۆرتی گشتی هەڵبژاردن — مەڵبەندی ١٢ی ڕێکخستنی چەمچەماڵ ${titleSuffix}</th></tr>`;
   html+=`<tr><th colspan="${totalCols}" class="hd2">کۆی وێستگەکان: ${rows.length} | سەرجەمی بەشداربووان: ${totals.total.toLocaleString()} | دەنگی دروست: ${totals.valid.toLocaleString()} | دەنگی یەکێتی: ${totals.puk.toLocaleString()}</th></tr><tr><th class="hd3">بازنە</th><th class="hd3">ناوی بنکە</th><th class="hd3">وێستگە</th><th class="hd3">دەنگی دروست</th><th class="hd3">دەنگی پووچەڵ</th><th class="hd3">کۆی گشتی</th>`;
   partyNames.forEach((n,i)=>html+=`<th class="hd3 ${partyKeys[i]}">${n}</th>`);
-  for(let i=1;i<=50;i++) html+=`<th class="hd3">کاندیدی ${i}</th></tr>`;
+  
+  for(let i=1;i<=50;i++) html+=`<th class="hd3">کاندیدی ${i}</th>`;
+  html+=`</tr>`;
 
   rows.forEach(r=>{
     const zClass='zone'+(r.zone.includes('١')?'1':r.zone.includes('٢')?'2':r.zone.includes('٣')?'3':r.zone.includes('تایبەت')?'special':'4');
@@ -491,14 +493,12 @@ function exportDashboardExcel(){
 
   html+=`<tr><td colspan="3" class="tot" style="text-align:center;">📌 کۆی گشتی هەموو وێستگەکان</td><td class="tot num" style="color:green;">${totals.valid}</td><td class="tot num" style="color:red;">${totals.invalid}</td><td class="tot num">${totals.total}</td>`;
   partyKeys.forEach(pk=>html+=`<td class="tot num">${totals[pk]}</td>`);
-  for(let i=1;i<=50;i++) html+=`<td class="tot num">${totals['c'+i]}</td></tr></table></body></html>`;
+  
+  for(let i=1;i<=50;i++) html+=`<td class="tot num">${totals['c'+i]}</td>`;
+  html+=`</tr></table></body></html>`;
 
   const b=new Blob(['\ufeff'+html],{type:'application/vnd.ms-excel;charset=utf-8'});
   const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=`ڕاپۆرتی_هەڵبژاردن${titleSuffix}.xls`; a.click();
-}
-
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => { navigator.serviceWorker.register('service-worker.js').catch(err => { console.log('Service Worker تۆمار نەکرا:', err); }); });
 }
 
 /* ════════ THEME SYSTEM (ڕووکارەکان) ════════ */
