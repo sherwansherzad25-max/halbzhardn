@@ -195,7 +195,7 @@ function updateDashboardFromLocal() {
 
         for (let i = 1; i <= 50; i++) {
             let candObj = candidatesData.find(c => c.num === i);
-            if (candObj) candObj.votes += parseInt(d.candidates[i]) || 0;
+            if (candObj) candObj.votes += parseInt((d.candidates || {})[i]) || 0;
         }
     });
 
@@ -368,7 +368,8 @@ function fillFormWithData(d){
   document.getElementById('fNewayVotes').value=d.neway||''; document.getElementById('fKomalVotes').value=d.komal||'';
   document.getElementById('fBarayVotes').value=d.baray||''; document.getElementById('fHalwestVotes').value=d.halwest||'';
   document.getElementById('fOtherVotes').value=d.other||'';
-  for(let i=1;i<=50;i++) document.getElementById('fcand_'+i).value=d.candidates[i]||'';
+  const cands=d.candidates||{};
+  for(let i=1;i<=50;i++) document.getElementById('fcand_'+i).value=cands[i]||'';
 }
 
 function gatherFormData(){
@@ -410,6 +411,8 @@ function showReviewModal(){
   const cs2=document.getElementById('formCenterSelect'), st=document.getElementById('formStationSelect').value;
   
   if(!cs2.value||!st){alert('تکایە سەرەتا بنکە و وێستگە دیاری بکە!');return;}
+  const hasNegative=[...document.querySelectorAll('.formClearable')].some(i=>!i.disabled&&(parseInt(i.value)||0)<0);
+  if(hasNegative){alert('تکایە ژمارەی نەرێنی (کەمتر لە سفر) مەنووسە!');return;}
   if(valid === 0 && invalid === 0){alert('تکایە دڵنیابە فۆڕمەکەت بەتاڵ نییە پێش ناردن!');return;}
   if(ps>valid){alert('تکایە هەڵەی ژمارەی لایەنەکان چاک بکە!');return;}
   if(cs>puk){alert('تکایە هەڵەی ژمارەی کاندیدەکان چاک بکە!');return;}
